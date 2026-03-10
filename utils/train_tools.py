@@ -1,8 +1,20 @@
 import os
 import sys
-from ..home import get_project_base
-from .evaluate import Video, Checkpoint
-from .utils import to_numpy
+
+try:
+    from ..home import get_project_base
+except (ImportError, ValueError):
+    from home import get_project_base
+
+try:
+    from .evaluate import Video, Checkpoint
+except (ImportError, ValueError):
+    from utils.evaluate import Video, Checkpoint
+
+try:
+    from .utils import to_numpy
+except (ImportError, ValueError):
+    from utils.utils import to_numpy
 BASE = get_project_base()
 
 def already_finished(logdir):

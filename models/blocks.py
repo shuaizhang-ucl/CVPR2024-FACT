@@ -1,12 +1,30 @@
 import torch
 import torch.nn as nn
 import torch.nn.functional as F
-from . import basic as basic
-from ..utils import utils
-from ..configs.utils import update_from
-from . import loss
-from .loss import MatchCriterion
-from .basic import torch_class_label_to_segment_label, time_mask
+
+try:
+    from . import basic as basic
+except (ImportError, ValueError):
+    from models import basic as basic
+
+try:
+    from ..utils import utils
+except (ImportError, ValueError):
+    from utils import utils
+
+try:
+    from ..configs.utils import update_from
+except (ImportError, ValueError):
+    from configs.utils import update_from
+
+try:
+    from . import loss
+    from .loss import MatchCriterion
+    from .basic import torch_class_label_to_segment_label, time_mask
+except (ImportError, ValueError):
+    from models import loss
+    from models.loss import MatchCriterion
+    from models.basic import torch_class_label_to_segment_label, time_mask
 
 class FACT(nn.Module):
 

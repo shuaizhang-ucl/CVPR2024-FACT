@@ -3,9 +3,17 @@
 import numpy as np
 import os
 import torch
-from ..home import get_project_base
 from yacs.config import CfgNode
-from .utils import shrink_frame_label
+
+try:
+    from ..home import get_project_base
+except (ImportError, ValueError):
+    from home import get_project_base
+
+try:
+    from .utils import shrink_frame_label
+except (ImportError, ValueError):
+    from utils.utils import shrink_frame_label
 
 BASE = get_project_base()
 
