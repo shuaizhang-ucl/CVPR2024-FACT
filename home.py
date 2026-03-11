@@ -2,8 +2,7 @@ import os
 
 def get_project_base():
     src_dir = os.path.dirname(os.path.realpath(__file__))
-    base = os.path.dirname(src_dir) + "/"
-    return base
+    return src_dir + "/"
 
 
 if __name__ == "__main__":
